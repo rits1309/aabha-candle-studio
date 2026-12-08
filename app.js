@@ -327,7 +327,7 @@ function renderProducts() {
           <!-- Quick View Pill -->
           <button 
             onclick="event.stopPropagation(); openQuickView('${p.id}')"
-            class="absolute bottom-3 left-1/2 -translate-x-1/2 bg-[#23201D]/90 backdrop-blur-md text-[#FAF7F2] text-xs py-2 px-4 rounded-full opacity-0 translate-y-2 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-300 hover:bg-[#B86B49] flex items-center gap-1.5 shadow-lg whitespace-nowrap"
+            class="absolute bottom-3 left-1/2 -translate-x-1/2 bg-[#23201D]/90 backdrop-blur-md text-[#FAF7F2] text-xs py-2 px-4 rounded-full opacity-95 sm:opacity-0 sm:translate-y-2 sm:group-hover:opacity-100 sm:group-hover:translate-y-0 transition-all duration-300 hover:bg-[#B86B49] flex items-center gap-1.5 shadow-lg whitespace-nowrap"
           >
             <i data-lucide="eye" class="w-3.5 h-3.5"></i>
             <span>Quick View</span>
@@ -715,6 +715,25 @@ function showToast(text) {
   }, 3000);
 }
 
+// Mobile Navigation Menu
+function toggleMobileMenu() {
+  const menu = document.getElementById('mobile-menu');
+  const btn = document.getElementById('mobile-menu-btn');
+  if (!menu) return;
+  const isHidden = menu.classList.contains('hidden');
+  menu.classList.toggle('hidden');
+  if (btn) btn.setAttribute('aria-expanded', isHidden ? 'true' : 'false');
+}
+
+function closeMobileMenu() {
+  const menu = document.getElementById('mobile-menu');
+  const btn = document.getElementById('mobile-menu-btn');
+  if (menu && !menu.classList.contains('hidden')) {
+    menu.classList.add('hidden');
+  }
+  if (btn) btn.setAttribute('aria-expanded', 'false');
+}
+
 // Event Listeners Setup
 function setupEventListeners() {
   const searchInput = document.getElementById('search-input');
@@ -729,6 +748,7 @@ function setupEventListeners() {
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape') {
       closeQuickView();
+      closeMobileMenu();
       const drawer = document.getElementById('cart-drawer');
       if (drawer && !drawer.classList.contains('hidden')) {
         toggleCartDrawer();

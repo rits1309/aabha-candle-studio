@@ -113,3 +113,19 @@ body {
   background-color: #B86B49;
   color: #FFFFFF;
 }
+
+/* Hide scrollbars while preserving touch scroll */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* Prevent horizontal overflow on all viewports */
+html, body {
+  max-width: 100%;
+  overflow-x: hidden;
+}

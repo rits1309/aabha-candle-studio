@@ -59,36 +59,36 @@
   <script src="https://unpkg.com/lucide@latest"></script>
 
   <!-- Custom Stylesheet -->
-  <link rel="stylesheet" href="styles.css?v=2.2">
+  <link rel="stylesheet" href="styles.css?v=2.3">
 </head>
 <body class="bg-[#FDFBF7] text-[#23201D] font-sans antialiased selection:bg-[#B86B49] selection:text-white">
 
   <!-- Top Announcement Bar -->
-  <div class="bg-[#23201D] text-[#FAF7F2] text-xs py-2.5 px-4 text-center tracking-widest uppercase border-b border-[#3D3833] flex items-center justify-center gap-2 flex-wrap">
-    <span class="inline-block w-2 h-2 rounded-full bg-[#D97736] animate-pulse"></span>
+  <div class="bg-[#23201D] text-[#FAF7F2] text-[10px] sm:text-xs py-2 px-3 sm:px-4 text-center tracking-wider sm:tracking-widest uppercase border-b border-[#3D3833] flex items-center justify-center gap-1.5 sm:gap-2 flex-wrap">
+    <span class="inline-block w-1.5 h-1.5 sm:w-2 sm:h-2 rounded-full bg-[#D97736] animate-pulse flex-shrink-0"></span>
     <span class="font-bold text-[#E2CA92]">✨ 100% Customization Available</span>
-    <span class="text-[#FAF7F2]">on Names, Scents, Colors & Gift Tags</span>
+    <span class="text-[#FAF7F2] hidden xs:inline sm:inline">on Names, Scents, Colors & Gift Tags</span>
     <span class="hidden md:inline text-[#716B64]">|</span>
     <span class="hidden md:inline text-[#D5CABE]">Hand-Poured with Love in India</span>
   </div>
 
   <!-- Main Navigation Bar -->
   <header class="sticky top-0 z-40 glass-nav transition-all duration-300">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between">
       
       <!-- Brand Logo & Monogram -->
-      <a href="#" class="flex items-center gap-3 group">
-        <div class="relative w-12 h-12 flex items-center justify-center">
+      <a href="#" class="flex items-center gap-2.5 sm:gap-3 group">
+        <div class="relative w-10 h-10 sm:w-12 sm:h-12 flex items-center justify-center flex-shrink-0">
           <img src="assets/processed/aabha_logo.png" alt="AABHA Official Logo" class="w-full h-full object-contain rounded-full shadow-sm group-hover:scale-105 transition duration-300" />
         </div>
         <div class="flex flex-col">
-          <span class="font-serif text-2xl tracking-[0.2em] font-semibold text-[#23201D] uppercase leading-none">AABHA</span>
-          <span class="text-[9px] tracking-[0.3em] uppercase text-[#716B64] font-medium mt-1">Light · Love · Celebrate</span>
+          <span class="font-serif text-xl sm:text-2xl tracking-[0.18em] sm:tracking-[0.2em] font-semibold text-[#23201D] uppercase leading-none">AABHA</span>
+          <span class="text-[8px] sm:text-[9px] tracking-[0.22em] sm:tracking-[0.3em] uppercase text-[#716B64] font-medium mt-1">Light · Love · Celebrate</span>
         </div>
       </a>
 
       <!-- Desktop Nav Links -->
-      <nav class="hidden md:flex items-center gap-8 text-xs uppercase tracking-widest font-medium text-[#3D3833]">
+      <nav class="hidden md:flex items-center gap-6 lg:gap-8 text-xs uppercase tracking-widest font-medium text-[#3D3833]">
         <a href="#catalogue" class="hover:text-[#B86B49] transition">Catalogue</a>
         <a href="#custom-orders" class="hover:text-[#B86B49] transition">Custom Gifting</a>
         <a href="#philosophy" class="hover:text-[#B86B49] transition">Philosophy</a>
@@ -100,15 +100,16 @@
       </nav>
 
       <!-- Right Header Actions -->
-      <div class="flex items-center gap-3">
+      <div class="flex items-center gap-2 sm:gap-3">
         <!-- Direct WhatsApp Link Button -->
         <a 
           href="https://wa.me/916290840963?text=Hi%20AABHA!%20I%20would%20like%20to%20inquire%20about%20your%20handmade%20candles." 
           target="_blank" 
-          class="hidden sm:inline-flex items-center gap-1.5 text-xs uppercase tracking-wider text-[#FAF7F2] bg-[#23201D] hover:bg-[#B86B49] px-4 py-2.5 rounded-full transition shadow-sm font-semibold"
+          class="hidden sm:inline-flex items-center gap-1.5 text-xs uppercase tracking-wider text-[#FAF7F2] bg-[#23201D] hover:bg-[#B86B49] px-3.5 lg:px-4 py-2 sm:py-2.5 rounded-full transition shadow-sm font-semibold"
         >
           <i data-lucide="message-circle" class="w-3.5 h-3.5 text-[#25D366]"></i>
-          <span>Chat on WhatsApp</span>
+          <span class="hidden lg:inline">Chat on WhatsApp</span>
+          <span class="lg:hidden">WhatsApp</span>
         </a>
 
         <!-- Order Bag Trigger -->
@@ -116,32 +117,79 @@
           onclick="toggleCartDrawer()" 
           class="relative p-2.5 rounded-full bg-[#F4EFEA] border border-[#EAE3DB] text-[#23201D] hover:bg-[#EAE3DB] transition shadow-sm"
           title="Open Order Bag"
+          aria-label="Open Order Bag"
         >
           <i data-lucide="shopping-bag" class="w-5 h-5"></i>
           <span id="cart-badge" class="hidden absolute -top-1 -right-1 bg-[#B86B49] text-white text-[10px] font-bold w-5 h-5 rounded-full flex items-center justify-center border-2 border-white shadow-sm">
             0
           </span>
         </button>
+
+        <!-- Mobile Menu Toggle -->
+        <button 
+          onclick="toggleMobileMenu()" 
+          id="mobile-menu-btn"
+          class="md:hidden p-2.5 rounded-full bg-[#F4EFEA] border border-[#EAE3DB] text-[#23201D] hover:bg-[#EAE3DB] transition shadow-sm"
+          aria-label="Toggle Menu"
+          aria-expanded="false"
+        >
+          <i data-lucide="menu" class="w-5 h-5" id="mobile-menu-icon"></i>
+        </button>
       </div>
 
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobile-menu" class="hidden md:hidden border-t border-[#EAE3DB] bg-[#FDFBF7]/95 backdrop-blur-md">
+      <nav class="px-4 py-4 flex flex-col gap-1 text-xs uppercase tracking-widest font-medium text-[#3D3833]">
+        <a href="#catalogue" onclick="closeMobileMenu()" class="py-3 px-3 rounded-xl hover:bg-[#F4EFEA] hover:text-[#B86B49] transition flex items-center justify-between">
+          <span>Catalogue</span>
+          <i data-lucide="chevron-right" class="w-4 h-4 text-[#B86B49]"></i>
+        </a>
+        <a href="#custom-orders" onclick="closeMobileMenu()" class="py-3 px-3 rounded-xl hover:bg-[#F4EFEA] hover:text-[#B86B49] transition flex items-center justify-between">
+          <span>Custom Gifting</span>
+          <i data-lucide="chevron-right" class="w-4 h-4 text-[#B86B49]"></i>
+        </a>
+        <a href="#philosophy" onclick="closeMobileMenu()" class="py-3 px-3 rounded-xl hover:bg-[#F4EFEA] hover:text-[#B86B49] transition flex items-center justify-between">
+          <span>Philosophy</span>
+          <i data-lucide="chevron-right" class="w-4 h-4 text-[#B86B49]"></i>
+        </a>
+        <a href="#care-guide" onclick="closeMobileMenu()" class="py-3 px-3 rounded-xl hover:bg-[#F4EFEA] hover:text-[#B86B49] transition flex items-center justify-between">
+          <span>Candle Care</span>
+          <i data-lucide="chevron-right" class="w-4 h-4 text-[#B86B49]"></i>
+        </a>
+        <a href="https://www.instagram.com/aabha.collection" target="_blank" onclick="closeMobileMenu()" class="py-3 px-3 rounded-xl hover:bg-[#F4EFEA] hover:text-[#B86B49] transition flex items-center justify-between">
+          <span>Instagram (@aabha.collection)</span>
+          <i data-lucide="external-link" class="w-4 h-4 text-[#B86B49]"></i>
+        </a>
+        <a 
+          href="https://wa.me/916290840963?text=Hi%20AABHA!%20I%20would%20like%20to%20inquire%20about%20your%20handmade%20candles." 
+          target="_blank" 
+          onclick="closeMobileMenu()"
+          class="mt-2 py-3 px-4 rounded-full bg-[#23201D] text-[#FAF7F2] font-semibold text-center flex items-center justify-center gap-2 shadow-sm"
+        >
+          <i data-lucide="message-circle" class="w-4 h-4 text-[#25D366]"></i>
+          <span>Chat on WhatsApp</span>
+        </a>
+      </nav>
     </div>
   </header>
 
   <!-- Hero Section -->
-  <section class="relative pt-12 pb-20 md:pt-20 md:pb-28 overflow-hidden glow-backdrop">
+  <section class="relative pt-8 pb-14 sm:pt-12 sm:pb-20 md:pt-20 md:pb-28 overflow-hidden glow-backdrop">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
         
         <!-- Left Content -->
-        <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
+        <div class="lg:col-span-7 space-y-5 sm:space-y-6 text-center lg:text-left">
           
-          <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#FAF7F2] border-2 border-[#B86B49] text-xs uppercase tracking-widest text-[#B86B49] font-bold shadow-sm">
-            <span class="w-2 h-2 rounded-full bg-[#D97736] animate-pulse"></span>
-            ✨ Customization is Available on All Creations
+          <div class="inline-flex items-center gap-2 px-3.5 sm:px-4 py-1.5 rounded-full bg-[#FAF7F2] border-2 border-[#B86B49] text-[10px] sm:text-xs uppercase tracking-widest text-[#B86B49] font-bold shadow-sm">
+            <span class="w-2 h-2 rounded-full bg-[#D97736] animate-pulse flex-shrink-0"></span>
+            <span>✨ Customization is Available on All Creations</span>
           </div>
 
-          <h1 class="font-serif text-4xl sm:text-5xl lg:text-6xl text-[#23201D] font-normal leading-[1.15]">
-            Where Fragrance Meets <br/>
+          <h1 class="font-serif text-3xl sm:text-5xl lg:text-6xl text-[#23201D] font-normal leading-[1.15]">
+            Where Fragrance Meets <br class="hidden sm:inline"/>
             <span class="italic font-light text-[#B86B49]">Artisanal Warmth</span>
           </h1>
 
@@ -150,10 +198,10 @@
           </p>
 
           <!-- CTAs -->
-          <div class="pt-2 flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4">
+          <div class="pt-2 flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3 sm:gap-4">
             <a 
               href="#catalogue" 
-              class="w-full sm:w-auto px-8 py-3.5 bg-[#23201D] text-[#FAF7F2] text-xs uppercase tracking-widest font-semibold rounded-full hover:bg-[#B86B49] transition shadow-md flex items-center justify-center gap-2"
+              class="w-full sm:w-auto px-7 sm:px-8 py-3.5 bg-[#23201D] text-[#FAF7F2] text-xs uppercase tracking-widest font-semibold rounded-full hover:bg-[#B86B49] transition shadow-md flex items-center justify-center gap-2"
             >
               <span>Explore The Catalogue</span>
               <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
@@ -162,7 +210,7 @@
             <a 
               href="https://wa.me/916290840963?text=Hello%20AABHA!%20I%20would%20like%20to%20discuss%20a%20custom%20candle%20order." 
               target="_blank"
-              class="w-full sm:w-auto px-8 py-3.5 bg-[#FAF7F2] border border-[#D5CABE] text-[#23201D] text-xs uppercase tracking-widest font-semibold rounded-full hover:border-[#23201D] hover:bg-white transition flex items-center justify-center gap-2 shadow-sm"
+              class="w-full sm:w-auto px-7 sm:px-8 py-3.5 bg-[#FAF7F2] border border-[#D5CABE] text-[#23201D] text-xs uppercase tracking-widest font-semibold rounded-full hover:border-[#23201D] hover:bg-white transition flex items-center justify-center gap-2 shadow-sm"
             >
               <i data-lucide="message-circle" class="w-3.5 h-3.5 text-[#25D366]"></i>
               <span>Custom WhatsApp Order</span>
@@ -170,20 +218,20 @@
           </div>
 
           <!-- Trust Badges -->
-          <div class="pt-8 border-t border-[#EAE3DB] grid grid-cols-2 sm:grid-cols-4 gap-4 text-center lg:text-left">
-            <div>
+          <div class="pt-6 sm:pt-8 border-t border-[#EAE3DB] grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4 text-center lg:text-left items-center">
+            <div class="p-2 sm:p-0">
               <p class="font-serif text-lg font-semibold text-[#23201D]">100%</p>
               <p class="text-[11px] text-[#716B64] uppercase tracking-wider">Natural Soy & Wax</p>
             </div>
             <div class="bg-white/80 p-2.5 rounded-xl border border-[#B86B49]/40 shadow-sm">
               <p class="font-serif text-lg font-semibold text-[#B86B49]">✨ Custom</p>
-              <p class="text-[11px] text-[#23201D] uppercase font-bold tracking-wider">Customization Available</p>
+              <p class="text-[10px] sm:text-[11px] text-[#23201D] uppercase font-bold tracking-wider">Customization Available</p>
             </div>
-            <div>
+            <div class="p-2 sm:p-0">
               <p class="font-serif text-lg font-semibold text-[#23201D]">Zero Toxins</p>
               <p class="text-[11px] text-[#716B64] uppercase tracking-wider">Lead-Free Cotton Wicks</p>
             </div>
-            <div>
+            <div class="p-2 sm:p-0">
               <p class="font-serif text-lg font-semibold text-[#23201D]">Gift-Ready</p>
               <p class="text-[11px] text-[#716B64] uppercase tracking-wider">Luxury Satin Wrap</p>
             </div>
@@ -192,8 +240,8 @@
         </div>
 
         <!-- Right Hero Visual Mosaic -->
-        <div class="lg:col-span-5 relative">
-          <div class="relative mx-auto max-w-sm lg:max-w-none">
+        <div class="lg:col-span-5 relative mt-4 lg:mt-0">
+          <div class="relative mx-auto max-w-sm md:max-w-md lg:max-w-none">
             
             <!-- Main Hero Featured Card -->
             <div class="relative rounded-3xl overflow-hidden shadow-2xl border-4 border-white aspect-[4/5] bg-[#F4EFEA] group">
@@ -204,20 +252,20 @@
               />
               
               <!-- Floating Overlay Badge -->
-              <div class="absolute bottom-4 left-4 right-4 p-4 rounded-2xl bg-white/90 backdrop-blur-md border border-white/60 shadow-lg">
-                <div class="flex items-center justify-between">
+              <div class="absolute bottom-3 left-3 right-3 sm:bottom-4 sm:left-4 sm:right-4 p-3.5 sm:p-4 rounded-2xl bg-white/90 backdrop-blur-md border border-white/60 shadow-lg">
+                <div class="flex items-center justify-between gap-3">
                   <div>
                     <span class="text-[10px] uppercase tracking-widest text-[#B86B49] font-bold">Signature Masterpiece</span>
-                    <h3 class="font-serif text-lg font-semibold text-[#23201D]">The Bloom Grandeur</h3>
-                    <p class="text-xs text-[#716B64]">Hand-sculpted candle bouquet with dried flora</p>
+                    <h3 class="font-serif text-base sm:text-lg font-semibold text-[#23201D]">The Bloom Grandeur</h3>
+                    <p class="text-[11px] sm:text-xs text-[#716B64]">Hand-sculpted candle bouquet with dried flora</p>
                   </div>
-                  <span id="hero-featured-price" class="text-lg font-serif font-bold text-[#23201D]">₹1,499</span>
+                  <span id="hero-featured-price" class="text-lg font-serif font-bold text-[#23201D] flex-shrink-0">₹599</span>
                 </div>
               </div>
             </div>
 
-            <!-- Floating Floating Bowl Accent Card -->
-            <div class="hidden sm:block absolute -bottom-8 -left-10 w-44 rounded-2xl overflow-hidden shadow-xl border-4 border-white bg-white/95 backdrop-blur-md p-2">
+            <!-- Floating Bowl Accent Card (Desktop/Tablet) -->
+            <div class="hidden md:block absolute -bottom-6 lg:-bottom-8 -left-4 lg:-left-10 w-36 lg:w-44 rounded-2xl overflow-hidden shadow-xl border-4 border-white bg-white/95 backdrop-blur-md p-2">
               <img 
                 src="assets/processed/nirvana_lotus_bowl.webp" 
                 alt="Nirvana Lotus Bowl" 
@@ -227,14 +275,32 @@
               <p class="text-[10px] text-[#B86B49] italic">Custom Name Lettering</p>
             </div>
 
-            <!-- Floating Twilight Ambient Glow Accent Card -->
-            <div class="hidden sm:block absolute -top-6 -right-6 w-36 rounded-2xl overflow-hidden shadow-xl border-4 border-white bg-white/95 backdrop-blur-md p-2">
+            <!-- Floating Twilight Ambient Glow Accent Card (Desktop/Tablet) -->
+            <div class="hidden md:block absolute -top-5 -right-4 lg:-top-6 lg:-right-6 w-32 lg:w-36 rounded-2xl overflow-hidden shadow-xl border-4 border-white bg-white/95 backdrop-blur-md p-2">
               <img 
                 src="assets/processed/twilight_radiance_glow.webp" 
                 alt="Twilight Radiance" 
                 class="w-full aspect-square object-cover rounded-xl mb-1.5"
               />
               <p class="font-serif text-xs font-semibold text-[#23201D] text-center">Hypnotic Glow</p>
+            </div>
+
+            <!-- Mobile Mini Highlight Row (Visible only on small screens) -->
+            <div class="grid grid-cols-2 gap-3 mt-4 md:hidden">
+              <a href="#catalogue" onclick="setCategory('floating')" class="flex items-center gap-2.5 p-2 rounded-2xl bg-white border border-[#EAE3DB] shadow-sm">
+                <img src="assets/processed/nirvana_lotus_bowl.webp" alt="Lotus Pond Bowl" class="w-12 h-12 rounded-xl object-cover flex-shrink-0" />
+                <div class="min-w-0">
+                  <p class="font-serif text-xs font-semibold text-[#23201D] truncate">Lotus Pond Bowl</p>
+                  <p class="text-[10px] text-[#B86B49] italic truncate">Custom Name</p>
+                </div>
+              </a>
+              <a href="#catalogue" onclick="setCategory('gels')" class="flex items-center gap-2.5 p-2 rounded-2xl bg-white border border-[#EAE3DB] shadow-sm">
+                <img src="assets/processed/twilight_radiance_glow.webp" alt="Twilight Radiance" class="w-12 h-12 rounded-xl object-cover flex-shrink-0" />
+                <div class="min-w-0">
+                  <p class="font-serif text-xs font-semibold text-[#23201D] truncate">Twilight Glow</p>
+                  <p class="text-[10px] text-[#B86B49] italic truncate">Ambient Gel</p>
+                </div>
+              </a>
             </div>
 
           </div>
@@ -245,13 +311,13 @@
   </section>
 
   <!-- Interactive Catalogue Section -->
-  <section id="catalogue" class="py-20 bg-[#FAF7F2] border-t border-b border-[#EAE3DB]">
+  <section id="catalogue" class="py-14 sm:py-20 bg-[#FAF7F2] border-t border-b border-[#EAE3DB]">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       
       <!-- Section Header -->
-      <div class="text-center max-w-2xl mx-auto mb-12">
+      <div class="text-center max-w-2xl mx-auto mb-8 sm:mb-12">
         <span class="text-xs uppercase tracking-[0.25em] text-[#B86B49] font-semibold">Artisanal Gallery</span>
-        <h2 class="font-serif text-3xl sm:text-4xl text-[#23201D] mt-2 mb-4 font-normal">
+        <h2 class="font-serif text-3xl sm:text-4xl text-[#23201D] mt-2 mb-3 sm:mb-4 font-normal">
           The Candle Catalogue
         </h2>
         <p class="text-sm text-[#716B64]">
@@ -259,22 +325,22 @@
         </p>
 
         <!-- Search Bar -->
-        <div class="mt-6 max-w-md mx-auto relative">
+        <div class="mt-5 sm:mt-6 max-w-md mx-auto relative">
           <input 
             type="text" 
             id="search-input" 
             placeholder="Search by flower, aroma, collection..." 
-            class="w-full pl-10 pr-4 py-2.5 text-xs rounded-full border border-[#D5CABE] bg-white focus:outline-none focus:border-[#B86B49] shadow-sm transition"
+            class="w-full pl-10 pr-4 py-2.5 text-sm sm:text-xs rounded-full border border-[#D5CABE] bg-white focus:outline-none focus:border-[#B86B49] shadow-sm transition"
           />
           <i data-lucide="search" class="w-4 h-4 text-[#716B64] absolute left-3.5 top-1/2 -translate-y-1/2"></i>
         </div>
       </div>
 
       <!-- ✨ High-Impact Customization Highlight Banner -->
-      <div class="mb-10 p-5 sm:p-6 rounded-3xl bg-gradient-to-r from-[#F4EFEA] via-[#FFFDF9] to-[#F4EFEA] border-2 border-[#B86B49] shadow-md flex flex-col md:flex-row items-center justify-between gap-5">
-        <div class="flex items-center gap-4 text-center md:text-left">
-          <div class="w-12 h-12 rounded-2xl bg-[#B86B49] text-white flex items-center justify-center flex-shrink-0 shadow-md">
-            <i data-lucide="sparkles" class="w-6 h-6"></i>
+      <div class="mb-8 sm:mb-10 p-5 sm:p-6 rounded-2xl sm:rounded-3xl bg-gradient-to-r from-[#F4EFEA] via-[#FFFDF9] to-[#F4EFEA] border-2 border-[#B86B49] shadow-md flex flex-col md:flex-row items-center justify-between gap-4 sm:gap-5">
+        <div class="flex flex-col sm:flex-row items-center gap-3 sm:gap-4 text-center md:text-left">
+          <div class="w-11 h-11 sm:w-12 sm:h-12 rounded-2xl bg-[#B86B49] text-white flex items-center justify-center flex-shrink-0 shadow-md">
+            <i data-lucide="sparkles" class="w-5 h-5 sm:w-6 sm:h-6"></i>
           </div>
           <div>
             <div class="flex items-center gap-2 justify-center md:justify-start flex-wrap">
@@ -294,7 +360,7 @@
         <a 
           href="https://wa.me/916290840963?text=Hi%20AABHA!%20I%20would%20like%20to%20customize%20a%20candle%20with%20a%20personal%20name%20and%20scent." 
           target="_blank" 
-          class="px-6 py-3 bg-[#B86B49] hover:bg-[#23201D] text-white text-xs uppercase tracking-widest font-bold rounded-full transition shadow-md whitespace-nowrap flex items-center gap-2 flex-shrink-0"
+          class="w-full md:w-auto justify-center px-6 py-3 bg-[#B86B49] hover:bg-[#23201D] text-white text-xs uppercase tracking-widest font-bold rounded-full transition shadow-md whitespace-nowrap flex items-center gap-2 flex-shrink-0"
         >
           <i data-lucide="message-circle" class="w-4 h-4 text-[#25D366]"></i>
           <span>Customize via WhatsApp</span>
@@ -302,7 +368,7 @@
       </div>
 
       <!-- Category Filter Tabs -->
-      <div class="flex items-center justify-start sm:justify-center gap-2 overflow-x-auto pb-4 mb-10 no-scrollbar">
+      <div class="flex items-center justify-start sm:flex-wrap sm:justify-center gap-2 overflow-x-auto pb-3 mb-7 sm:mb-10 no-scrollbar -mx-1 px-1">
         <button onclick="setCategory('all')" data-category="all" class="filter-tab px-4 py-2 text-xs uppercase tracking-widest rounded-full bg-[#23201D] text-[#FAF7F2] font-medium transition shadow-sm whitespace-nowrap">
           All Candles
         </button>
@@ -335,23 +401,23 @@
   </section>
 
   <!-- Custom Orders & Occasions Banner -->
-  <section id="custom-orders" class="py-20 bg-[#F4EFEA] relative overflow-hidden">
+  <section id="custom-orders" class="py-14 sm:py-20 bg-[#F4EFEA] relative overflow-hidden">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="bg-[#23201D] rounded-3xl p-8 sm:p-14 text-[#FAF7F2] relative overflow-hidden shadow-2xl">
+      <div class="bg-[#23201D] rounded-2xl sm:rounded-3xl p-6 sm:p-10 lg:p-14 text-[#FAF7F2] relative overflow-hidden shadow-2xl">
         
         <!-- Background Ambient Glow -->
         <div class="absolute -right-20 -top-20 w-96 h-96 bg-[#D97736]/20 rounded-full blur-3xl pointer-events-none"></div>
 
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center relative z-10">
-          <div class="lg:col-span-8 space-y-4">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center relative z-10">
+          <div class="lg:col-span-8 space-y-4 text-center lg:text-left">
             <span class="text-xs uppercase tracking-[0.25em] text-[#D97736] font-semibold">Bespoke Celebrations</span>
-            <h2 class="font-serif text-3xl sm:text-4xl font-normal leading-tight">
+            <h2 class="font-serif text-2xl sm:text-3xl lg:text-4xl font-normal leading-tight">
               Weddings, Birthdays & Corporate Favors
             </h2>
-            <p class="text-xs sm:text-sm text-[#D5CABE] max-w-xl leading-relaxed">
+            <p class="text-xs sm:text-sm text-[#D5CABE] max-w-xl mx-auto lg:mx-0 leading-relaxed">
               Looking for tailored return gifts, wedding trousseau hampers, festive Diwali specials, or corporate gifts? We personalize colors, fragrances, ribbons, and custom name tags for your special occasion.
             </p>
-            <div class="pt-2 flex flex-wrap gap-4 text-xs text-[#EAE3DB]">
+            <div class="pt-2 flex flex-wrap justify-center lg:justify-start gap-3 sm:gap-4 text-xs text-[#EAE3DB]">
               <span class="flex items-center gap-1.5"><i data-lucide="check" class="w-4 h-4 text-[#D97736]"></i> Custom Fragrance Blends</span>
               <span class="flex items-center gap-1.5"><i data-lucide="check" class="w-4 h-4 text-[#D97736]"></i> Personalized Wax Lettering</span>
               <span class="flex items-center gap-1.5"><i data-lucide="check" class="w-4 h-4 text-[#D97736]"></i> Tiered Bulk Pricing</span>
@@ -362,7 +428,7 @@
             <a 
               href="https://wa.me/916290840963?text=Hi%20AABHA!%20I%20am%20interested%20in%20discussing%20bulk%20favors%20or%20a%20customized%20order." 
               target="_blank" 
-              class="inline-flex items-center gap-2 px-8 py-4 bg-[#B86B49] hover:bg-[#D97736] text-white text-xs uppercase tracking-widest font-semibold rounded-full transition shadow-lg"
+              class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 sm:px-8 py-4 bg-[#B86B49] hover:bg-[#D97736] text-white text-xs uppercase tracking-widest font-semibold rounded-full transition shadow-lg"
             >
               <i data-lucide="message-circle" class="w-4 h-4 text-[#25D366]"></i>
               <span>Inquire for Custom Orders</span>
@@ -375,21 +441,21 @@
   </section>
 
   <!-- Brand Philosophy Section -->
-  <section id="philosophy" class="py-20 bg-[#FDFBF7]">
+  <section id="philosophy" class="py-14 sm:py-20 bg-[#FDFBF7]">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
         
         <!-- Left Image -->
         <div class="lg:col-span-6 relative">
-          <div class="aspect-square rounded-3xl overflow-hidden shadow-xl border-4 border-white bg-[#F4EFEA]">
+          <div class="aspect-square max-w-md mx-auto lg:max-w-none rounded-3xl overflow-hidden shadow-xl border-4 border-white bg-[#F4EFEA]">
             <img 
               src="assets/processed/artisan_story_banner.webp" 
               alt="AABHA Candle Studio Process" 
               class="w-full h-full object-cover"
             />
           </div>
-          <div class="absolute -bottom-6 -right-6 p-6 rounded-2xl bg-[#FAF7F2] border border-[#EAE3DB] shadow-lg max-w-xs hidden sm:block">
-            <p class="font-serif italic text-base text-[#23201D]">
+          <div class="mt-4 sm:mt-0 sm:absolute sm:-bottom-6 sm:right-4 lg:-right-6 p-4 sm:p-6 rounded-2xl bg-[#FAF7F2] border border-[#EAE3DB] shadow-lg sm:max-w-xs mx-auto max-w-md">
+            <p class="font-serif italic text-sm sm:text-base text-[#23201D]">
               "We believe a candle should be more than light—it is a sculpture, a scent memory, and a sanctuary ritual."
             </p>
             <p class="text-[10px] text-[#B86B49] font-semibold uppercase tracking-widest mt-2">— AABHA Studio</p>
@@ -445,7 +511,7 @@
   </section>
 
   <!-- Candle Care & Burning Rituals Guide -->
-  <section id="care-guide" class="py-20 bg-[#FAF7F2] border-t border-[#EAE3DB]">
+  <section id="care-guide" class="py-14 sm:py-20 bg-[#FAF7F2] border-t border-[#EAE3DB]">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       
       <div class="text-center max-w-2xl mx-auto mb-12">
@@ -506,7 +572,7 @@
   </section>
 
   <!-- Instagram Community Feed Grid -->
-  <section class="py-20 bg-[#FDFBF7]">
+  <section class="py-14 sm:py-20 bg-[#FDFBF7]">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       
       <div class="text-center max-w-xl mx-auto mb-10">
@@ -650,28 +716,29 @@
   </footer>
 
   <!-- Quick View Modal -->
-  <div id="quick-view-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4">
+  <div id="quick-view-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-4">
     <!-- Backdrop -->
     <div class="modal-overlay absolute inset-0 bg-black/60 backdrop-blur-sm" onclick="closeQuickView()"></div>
 
     <!-- Modal Card -->
-    <div class="modal-content relative bg-[#FAF7F2] rounded-3xl max-w-3xl w-full max-h-[90vh] overflow-y-auto shadow-2xl border border-[#EAE3DB] z-10 flex flex-col md:flex-row">
+    <div class="modal-content relative bg-[#FAF7F2] rounded-2xl sm:rounded-3xl max-w-3xl w-full max-h-[92vh] sm:max-h-[90vh] overflow-y-auto shadow-2xl border border-[#EAE3DB] z-10 flex flex-col md:flex-row">
       
       <!-- Close Button -->
       <button 
         onclick="closeQuickView()" 
-        class="absolute top-4 right-4 z-20 w-8 h-8 rounded-full bg-white/80 hover:bg-white text-[#23201D] flex items-center justify-center shadow-md transition"
+        class="absolute top-3 right-3 sm:top-4 sm:right-4 z-20 w-9 h-9 rounded-full bg-white/90 hover:bg-white text-[#23201D] flex items-center justify-center shadow-md transition"
+        aria-label="Close Quick View"
       >
         <i data-lucide="x" class="w-4 h-4"></i>
       </button>
 
       <!-- Left Image -->
-      <div class="md:w-1/2 aspect-[4/5] bg-[#F4EFEA] relative flex-shrink-0">
+      <div class="w-full h-64 sm:h-80 md:h-auto md:w-1/2 md:aspect-[4/5] bg-[#F4EFEA] relative flex-shrink-0">
         <img id="modal-img" src="" alt="" class="w-full h-full object-cover" />
       </div>
 
       <!-- Right Details -->
-      <div class="md:w-1/2 p-6 sm:p-8 flex flex-col justify-between">
+      <div class="md:w-1/2 p-5 sm:p-8 flex flex-col justify-between">
         <div class="space-y-4">
           <div>
             <span id="modal-category" class="text-[10px] uppercase tracking-widest text-[#B86B49] font-bold"></span>
@@ -821,18 +888,19 @@
   <a 
     href="https://wa.me/916290840963?text=Hi%20AABHA!%20I%20have%20a%20question%20about%20your%20candles." 
     target="_blank" 
-    class="fixed bottom-6 right-6 z-40 bg-[#25D366] text-white p-3.5 sm:px-4 sm:py-3 rounded-full shadow-2xl hover:scale-105 transition flex items-center gap-2 font-medium text-xs uppercase tracking-wider group"
+    class="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-40 bg-[#25D366] text-white p-3.5 sm:px-4 sm:py-3 rounded-full shadow-2xl hover:scale-105 transition flex items-center gap-2 font-medium text-xs uppercase tracking-wider group"
     title="Chat with AABHA"
+    aria-label="Order on WhatsApp"
   >
     <i data-lucide="message-circle" class="w-5 h-5 fill-current"></i>
     <span class="hidden sm:inline">Order on WhatsApp</span>
   </a>
 
   <!-- Toast Notification Container -->
-  <div id="toast-container" class="fixed bottom-6 left-6 z-50 flex flex-col gap-2 pointer-events-none"></div>
+  <div id="toast-container" class="fixed bottom-20 left-4 right-4 sm:right-auto sm:bottom-6 sm:left-6 z-50 flex flex-col items-center sm:items-start gap-2 pointer-events-none"></div>
 
   <!-- Application Script (with cache-buster) -->
-  <script src="app.js?v=2.2"></script>
+  <script src="app.js?v=2.3"></script>
 
 </body>
 </html>
